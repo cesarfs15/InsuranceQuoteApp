@@ -1,0 +1,208 @@
+@{
+    ViewData["Title"] = "Contáctenos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero -->
+<section class="quote-hero" aria-labelledby="contact-hero-title">
+    <div class="container">
+        <h1 id="contact-hero-title">Contáctenos</h1>
+        <p>Estamos aquí para ayudarle. Comuníquese con nosotros por cualquiera de estos medios.</p>
+    </div>
+</section>
+
+<div class="quote-body">
+    <div class="container" style="max-width: 900px;">
+        <div class="row g-4">
+
+            <!-- Tarjeta: Dirección -->
+            <div class="col-md-6">
+                <div class="quote-card h-100">
+                    <h2 class="card-section-title">
+                        <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Nuestra Oficina
+                    </h2>
+                    <address class="mb-0" style="font-style: normal; line-height: 1.8;">
+                        <p class="mb-1 fw-semibold fs-5">Maya Services Seguros</p>
+                        <p class="mb-0 text-muted">209 E Casino Rd Ste A</p>
+                        <p class="mb-3 text-muted">Everett, WA 98208</p>
+                        <a href="https://maps.google.com/?q=209+E+Casino+Rd+Ste+A+Everett+WA+98208"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-next d-inline-flex"
+                           aria-label="Abrir ubicación en Google Maps">
+                            <i class="bi bi-map-fill" aria-hidden="true"></i>
+                            Ver en Google Maps
+                        </a>
+                    </address>
+                </div>
+            </div>
+
+            <!-- Tarjeta: Teléfonos -->
+            <div class="col-md-6">
+                <div class="quote-card h-100">
+                    <h2 class="card-section-title">
+                        <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                        Números de Contacto
+                    </h2>
+                    <ul class="list-unstyled mb-0" style="line-height: 2.2;">
+                        <li>
+                            <a href="tel:+14254409011"
+                               class="contact-phone-link"
+                               aria-label="Llamar al (425) 440-9011">
+                                <i class="bi bi-telephone" aria-hidden="true"></i>
+                                (425) 440-9011
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:+14255120130"
+                               class="contact-phone-link"
+                               aria-label="Llamar al (425) 512-0130">
+                                <i class="bi bi-telephone" aria-hidden="true"></i>
+                                (425) 512-0130
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:+14255086980"
+                               class="contact-phone-link"
+                               aria-label="Llamar al (425) 508-6980">
+                                <i class="bi bi-telephone" aria-hidden="true"></i>
+                                (425) 508-6980
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tarjeta: Facebook -->
+            <div class="col-md-6">
+                <div class="quote-card h-100">
+                    <h2 class="card-section-title">
+                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                        Redes Sociales
+                    </h2>
+                    <p class="text-muted mb-3">
+                        Síguenos en Facebook para novedades, consejos de seguros y atención al cliente.
+                    </p>
+                    <a href="https://www.facebook.com/taxserviceandinsurance/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="facebook-btn"
+                       aria-label="Visitar nuestra página de Facebook (abre en nueva pestaña)">
+                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                        Maya Services en Facebook
+                        <i class="bi bi-box-arrow-up-right ms-1" style="font-size:.8rem;" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta: Horario -->
+            <div class="col-md-6">
+                <div class="quote-card h-100">
+                    <h2 class="card-section-title">
+                        <i class="bi bi-clock-fill" aria-hidden="true"></i>
+                        Horario de Atención
+                    </h2>
+                    <table class="table table-sm table-borderless mb-0" aria-label="Horario de atención">
+                        <tbody>
+                            <tr>
+                                <td class="fw-semibold ps-0">Lunes – Viernes</td>
+                                <td class="text-muted">9:00 AM – 6:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold ps-0">Sábado</td>
+                                <td class="text-muted">10:00 AM – 3:00 PM</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold ps-0">Domingo</td>
+                                <td class="text-muted">Cerrado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Mapa embebido -->
+            <div class="col-12">
+                <div class="quote-card p-0 overflow-hidden">
+                    <iframe
+                        title="Ubicación de Maya Services - 209 E Casino Rd Ste A Everett WA 98208"
+                        src="https://www.google.com/maps/embed/v1/place?key=AIzaSyD-9tSrke72FloatmIKVnkLHwAAAAAAAAAA&q=209+E+Casino+Rd+Ste+A,Everett,WA+98208"
+                        width="100%"
+                        height="340"
+                        style="border:0; display:block;"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        aria-label="Mapa de la ubicación de la oficina">
+                    </iframe>
+                    <div class="p-3 text-center">
+                        <a href="https://maps.google.com/?q=209+E+Casino+Rd+Ste+A+Everett+WA+98208"
+                           target="_blank" rel="noopener noreferrer"
+                           class="text-primary small fw-semibold">
+                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                            Abrir mapa completo en Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA cotización -->
+            <div class="col-12">
+                <div class="quote-card text-center" style="background: linear-gradient(135deg,#0f2c6b,#1a56db); color:#fff; border:none;">
+                    <h2 class="fs-4 fw-bold mb-2">¿Listo para obtener su cotización?</h2>
+                    <p class="mb-4" style="color:#bfdbfe;">
+                        Complete nuestro cuestionario en línea y un agente se comunicará con usted en 1-2 días hábiles.
+                    </p>
+                    <a asp-controller="Quote" asp-action="Step1"
+                       class="btn-next d-inline-flex"
+                       style="background:#fff; color:#1a56db; box-shadow:0 4px 12px rgba(0,0,0,.2);">
+                        <i class="bi bi-clipboard2-check-fill" aria-hidden="true"></i>
+                        Iniciar Cotización
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<style>
+    /* ── Estilos específicos de la página de contacto ── */
+    .contact-phone-link {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        color: var(--clr-primary);
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color var(--transition);
+    }
+    .contact-phone-link:hover {
+        color: var(--clr-primary-dark);
+        text-decoration: underline;
+    }
+    .facebook-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .6rem;
+        background: #1877f2;
+        color: #fff;
+        padding: .65rem 1.5rem;
+        border-radius: 99px;
+        font-weight: 700;
+        font-size: .95rem;
+        text-decoration: none;
+        transition: background .2s ease, transform .2s ease;
+        box-shadow: 0 4px 12px rgba(24,119,242,.35);
+    }
+    .facebook-btn:hover {
+        background: #145dbf;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(24,119,242,.45);
+        color: #fff;
+    }
+</style>
+}

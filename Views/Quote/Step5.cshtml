@@ -1,0 +1,308 @@
+@model InsuranceQuoteApp.Models.Step5Model
+@{
+    ViewData["Title"] = "Paso 5 - Detalles de Operaciones";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@await Html.PartialAsync("_StepProgress", 5)
+
+<div class="quote-body">
+    <div class="container" style="max-width: 820px;">
+        <form asp-action="Step5" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <!-- Uso de licencia -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+                    Uso de Licencia y Actividades
+                </h2>
+
+                <div class="row g-4">
+                    <!-- Licencia usada por otros -->
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Ha permitido que su licencia sea usada por otro contratista en un proyecto en el que usted trabajó?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="LicenseUsedByOthers" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="LicenseUsedByOthers" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Alguna autoridad de licencias ha tomado alguna acción en su contra?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="LicensingAuthorityAction" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="LicensingAuthorityAction" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <!-- Laderas / andamios / voladuras -->
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Ha construido o construirá en laderas, terraplenes, rellenos o zonas de subsidencia?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="WorksOnHillsides" type="radio" value="true"
+                                           data-toggle-target="hillsides-exp" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="WorksOnHillsides" type="radio" value="false"
+                                           data-toggle-target="hillsides-exp" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="conditional-field mt-2" id="hillsides-exp">
+                            <label asp-for="HillsidesExplanation" class="form-label">Si es sí, explique</label>
+                            <textarea asp-for="HillsidesExplanation" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Utiliza andamios?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="UsesScaffolding" type="radio" value="true"
+                                           data-toggle-target="scaffold-exp" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="UsesScaffolding" type="radio" value="false"
+                                           data-toggle-target="scaffold-exp" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="conditional-field mt-2" id="scaffold-exp">
+                            <label asp-for="ScaffoldingExplanation" class="form-label">Si es sí, explique</label>
+                            <textarea asp-for="ScaffoldingExplanation" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Ha estado involucrado o estará involucrado en operaciones de voladura u otras actividades de alto riesgo?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="InvolvedInBlasting" type="radio" value="true"
+                                           data-toggle-target="blasting-exp" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="InvolvedInBlasting" type="radio" value="false"
+                                           data-toggle-target="blasting-exp" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="conditional-field mt-2" id="blasting-exp">
+                            <label asp-for="BlastingExplanation" class="form-label">Si es sí, explique</label>
+                            <textarea asp-for="BlastingExplanation" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EIFS y altura -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-building-gear" aria-hidden="true"></i>
+                    EIFS, Altura y Actividades Especiales
+                </h2>
+
+                <div class="row g-4">
+                    <div class="col-sm-6">
+                        <fieldset>
+                            <legend class="form-label">¿Realiza trabajo de estuco sintético (EIFS)?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="PerformsEIFS" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="PerformsEIFS" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <fieldset>
+                            <legend class="form-label">¿Algún subcontratista suyo realiza trabajo EIFS?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="SubcontractorsPerformEIFS" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="SubcontractorsPerformEIFS" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Ha construido/demolido o construirá/demolerá edificios de más de 4 pisos?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="WorksOnOver4Stories" type="radio" value="true"
+                                           data-toggle-target="4stories-exp" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="WorksOnOver4Stories" type="radio" value="false"
+                                           data-toggle-target="4stories-exp" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="conditional-field mt-2" id="4stories-exp">
+                            <label asp-for="Over4StoriesExplanation" class="form-label">Si es sí, explique</label>
+                            <textarea asp-for="Over4StoriesExplanation" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Realiza trabajo por encima de 2 pisos (sin contar remodelación interior)?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="WorksAbove2Stories" type="radio" value="true"
+                                           data-toggle-target="2stories-detail" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="WorksAbove2Stories" type="radio" value="false"
+                                           data-toggle-target="2stories-detail" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="conditional-field mt-2" id="2stories-detail">
+                            <div class="row g-2">
+                                <div class="col-sm-4">
+                                    <label asp-for="Above2StoriesPct" class="form-label">% de trabajos</label>
+                                    <input asp-for="Above2StoriesPct" type="number" min="0" max="100"
+                                           step="0.1" class="form-control" />
+                                </div>
+                                <div class="col-sm-4">
+                                    <label asp-for="Above2StoriesMaxHeight" class="form-label">Altura máxima</label>
+                                    <input asp-for="Above2StoriesMaxHeight" class="form-control"
+                                           placeholder="Ej. 60 pies" />
+                                </div>
+                                <div class="col-12">
+                                    <label asp-for="Above2StoriesDescription" class="form-label">Describa</label>
+                                    <textarea asp-for="Above2StoriesDescription" class="form-control" rows="2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aeropuertos, grúas, materiales peligrosos -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                    Riesgos Especiales
+                </h2>
+
+                <div class="row g-4">
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Realiza algún trabajo en Aeropuertos?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="WorksAtAirports" type="radio" value="true"
+                                           data-toggle-target="airports-exp" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="WorksAtAirports" type="radio" value="false"
+                                           data-toggle-target="airports-exp" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="conditional-field mt-2" id="airports-exp">
+                            <label asp-for="AirportsExplanation" class="form-label">Si es sí, explique</label>
+                            <textarea asp-for="AirportsExplanation" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Es dueño, arrienda o subcontrata grúas?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="UsesCranes" type="radio" value="true"
+                                           data-toggle-target="cranes-exp" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="UsesCranes" type="radio" value="false"
+                                           data-toggle-target="cranes-exp" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="conditional-field mt-2" id="cranes-exp">
+                            <label asp-for="CranesExplanation" class="form-label">Si es sí, explique</label>
+                            <textarea asp-for="CranesExplanation" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Ha estado involucrado en remoción de asbesto, PCB u otros materiales peligrosos?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="InvolvedInHazardousMaterials" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="InvolvedInHazardousMaterials" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <fieldset>
+                            <legend class="form-label">¿Remoción o trabajo en tanques de combustible o tuberías?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="WorksOnFuelTanks" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="WorksOnFuelTanks" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <a asp-action="GoBack" asp-route-step="5" class="btn-prev">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Anterior
+                </a>
+                <button type="submit" class="btn-next">
+                    Continuar <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

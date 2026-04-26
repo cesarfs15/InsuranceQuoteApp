@@ -1,0 +1,26 @@
+## .NET / ASP.NET Core
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.log
+
+## Archivos de configuración con credenciales (NUNCA subir)
+appsettings.Development.json
+appsettings.Production.json
+appsettings.*.json
+!appsettings.json
+
+## Secretos de usuario de .NET
+**/Properties/PublishProfiles/
+**/launchSettings.json
+
+## Bases de datos locales
+*.mdf
+*.ldf
+*.ndf
+
+## Temporales del sistema
+.DS_Store
+Thumbs.db

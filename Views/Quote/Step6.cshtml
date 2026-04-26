@@ -1,0 +1,257 @@
+@model InsuranceQuoteApp.Models.Step6Model
+@{
+    ViewData["Title"] = "Paso 6 - Trabajo Especializado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@await Html.PartialAsync("_StepProgress", 6)
+
+<div class="quote-body">
+    <div class="container" style="max-width: 820px;">
+        <form asp-action="Step6" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <!-- Techado -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+                    Trabajo de Techado
+                </h2>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Es contratista de techado, subcontratista o realiza trabajo de techado?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="IsRoofingContractor" type="radio" value="true"
+                                           data-toggle-target="roofing-detail" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="IsRoofingContractor" type="radio" value="false"
+                                           data-toggle-target="roofing-detail" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12 conditional-field" id="roofing-detail">
+                        <p class="text-muted small">La suma de todos los porcentajes debe ser 100%.</p>
+                        <div class="row g-2">
+                            @{
+                                var roofTypes = new[]
+                                {
+                                    ("PctCompositeShingle", "Composite Shingle", "PctCompositeShingle"),
+                                    ("PctWoodShingle",      "Wood Shingle",      "PctWoodShingle"),
+                                    ("PctSlateTile",        "Slate/Tile",        "PctSlateTile"),
+                                    ("PctMetal",            "Metal",             "PctMetal"),
+                                    ("PctPolyFoam",         "Poly Foam",         "PctPolyFoam"),
+                                    ("PctHotTar",           "Hot Tar",           "PctHotTar"),
+                                    ("PctTorchDown",        "Torch Down",        "PctTorchDown"),
+                                    ("PctHotAirWeld",       "Hot Air Weld",      "PctHotAirWeld"),
+                                    ("PctModifiedBitHot",   "Modified Bit (hot)","PctModifiedBitHot"),
+                                    ("PctModifiedBitCold",  "Modified Bit (cold)","PctModifiedBitCold"),
+                                    ("PctEPDMHot",          "EPDM (hot)",        "PctEPDMHot"),
+                                    ("PctEPDMCold",         "EPDM (cold)",       "PctEPDMCold"),
+                                    ("PctOtherRoofing",     "Otro",              "PctOtherRoofing"),
+                                };
+                            }
+
+                            @foreach (var (prop, label, _) in roofTypes)
+                            {
+                                <div class="col-6 col-md-4">
+                                    <label class="form-label small">@label (%)</label>
+                                    <input type="number" name="@prop"
+                                           value="@(typeof(InsuranceQuoteApp.Models.Step6Model).GetProperty(prop)?.GetValue(Model))"
+                                           min="0" max="100" step="0.1"
+                                           class="form-control form-control-sm" />
+                                </div>
+                            }
+
+                            <div class="col-12 mt-2">
+                                <fieldset>
+                                    <legend class="form-label">¿Certificado CERTA (Roofing Torch Applicator)?</legend>
+                                    <div class="yn-group">
+                                        <label class="yn-label yn-yes">
+                                            <input asp-for="CertaCertified" type="radio" value="true" /> Sí
+                                        </label>
+                                        <label class="yn-label">
+                                            <input asp-for="CertaCertified" type="radio" value="false" /> No
+                                        </label>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Remediación de Moho -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-droplet-half" aria-hidden="true"></i>
+                    Remediación de Moho
+                </h2>
+
+                <div class="row g-4">
+                    <div class="col-sm-6">
+                        <fieldset>
+                            <legend class="form-label">¿Realiza trabajo de Remediación de Moho?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="PerformsMoldRemediation" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="PerformsMoldRemediation" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Algún subcontratista suyo realiza Remediación de Moho?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="SubcontractorsMoldRemediation" type="radio" value="true"
+                                           data-toggle-target="mold-coverage" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="SubcontractorsMoldRemediation" type="radio" value="false"
+                                           data-toggle-target="mold-coverage" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12 conditional-field" id="mold-coverage">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <fieldset>
+                                    <legend class="form-label">¿Tiene cobertura vigente para moho?</legend>
+                                    <div class="yn-group">
+                                        <label class="yn-label yn-yes">
+                                            <input asp-for="MoldCoverageInPlace" type="radio" value="true" /> Sí
+                                        </label>
+                                        <label class="yn-label">
+                                            <input asp-for="MoldCoverageInPlace" type="radio" value="false" /> No
+                                        </label>
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-sm-6">
+                                <label asp-for="MoldCarrierName" class="form-label">Nombre de la aseguradora</label>
+                                <input asp-for="MoldCarrierName" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trabajo subterráneo y seguridad -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-arrow-down-circle-fill" aria-hidden="true"></i>
+                    Trabajo Subterráneo, Especial y Seguridad
+                </h2>
+
+                <div class="row g-4">
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Ha realizado o realizará trabajo bajo el nivel del suelo?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="WorksBelowGrade" type="radio" value="true"
+                                           data-toggle-target="below-grade-detail" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="WorksBelowGrade" type="radio" value="false"
+                                           data-toggle-target="below-grade-detail" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="conditional-field mt-2" id="below-grade-detail">
+                            <div class="row g-2">
+                                <div class="col-sm-4">
+                                    <label asp-for="MaxDepthFeet" class="form-label">Profundidad máxima (pies)</label>
+                                    <input asp-for="MaxDepthFeet" type="number" min="0" step="0.1"
+                                           class="form-control" />
+                                </div>
+                                <div class="col-sm-4">
+                                    <label asp-for="BelowGradePctOperations" class="form-label">% de operaciones</label>
+                                    <input asp-for="BelowGradePctOperations" type="number" min="0" max="100"
+                                           step="0.1" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Realiza apuntalamiento, cofres de cimentación o trabajo de cajón?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="ShoreUnderpinningWork" type="radio" value="true"
+                                           data-toggle-target="shore-exp" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="ShoreUnderpinningWork" type="radio" value="false"
+                                           data-toggle-target="shore-exp" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="conditional-field mt-2" id="shore-exp">
+                            <label asp-for="ShoreWorkExplanation" class="form-label">Si es sí, explique</label>
+                            <textarea asp-for="ShoreWorkExplanation" class="form-control" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Ha trabajado bajo la Ley de Trabajadores Marítimos de EE.UU.?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="WorksUnderLongshoremansAct" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="WorksUnderLongshoremansAct" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <fieldset>
+                            <legend class="form-label">¿Tiene un programa formal de seguridad vigente?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="HasFormalSafetyProgram" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="HasFormalSafetyProgram" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <a asp-action="GoBack" asp-route-step="6" class="btn-prev">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Anterior
+                </a>
+                <button type="submit" class="btn-next">
+                    Continuar <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

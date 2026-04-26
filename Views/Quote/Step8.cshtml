@@ -1,0 +1,133 @@
+@model InsuranceQuoteApp.Models.Step8Model
+@{
+    ViewData["Title"] = "Paso 8 - Reclamaciones y Firma";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@await Html.PartialAsync("_StepProgress", 8)
+
+<div class="quote-body">
+    <div class="container" style="max-width: 820px;">
+        <form asp-action="Step8" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <!-- Exposures inusuales -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-exclamation-diamond-fill" aria-hidden="true"></i>
+                    Exposures Inusuales y Reclamaciones
+                </h2>
+
+                <div class="row g-4">
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">
+                                ¿Tiene exposures u operaciones inusuales no cubiertas en este cuestionario?
+                            </legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="HasUnusualExposures" type="radio" value="true"
+                                           data-toggle-target="unusual-exp" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="HasUnusualExposures" type="radio" value="false"
+                                           data-toggle-target="unusual-exp" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                        <div class="conditional-field mt-2" id="unusual-exp">
+                            <label asp-for="UnusualExposuresExplanation" class="form-label">Si es sí, explique</label>
+                            <textarea asp-for="UnusualExposuresExplanation" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Preguntas de reclamaciones -->
+                    @{
+                        var claims = new[]
+                        {
+                            ("HasLossesOrClaims",           "¿Ha habido pérdidas, reclamaciones o demandas en su contra en los últimos 5 años?"),
+                            ("HasPendingClaims",             "¿Hay reclamaciones o acciones legales pendientes contra alguna de las entidades?"),
+                            ("HasPreExistingConditions",     "¿Alguna entidad tiene conocimiento de actos/omisiones que puedan dar lugar a reclamaciones futuras?"),
+                            ("AccusedOfFaultyConstruction",  "¿Ha sido acusado de construcción defectuosa en los últimos 5 años?"),
+                            ("AccusedOfBreachOfContract",    "¿Ha sido acusado de incumplimiento de contrato en los últimos 5 años?"),
+                            ("FiledMechanicLiens",           "¿Ha presentado algún Gravamen Mecánico (Mechanic Lien) en los últimos 5 años?"),
+                        };
+                    }
+
+                    @foreach (var (propName, question) in claims)
+                    {
+                        <div class="col-12">
+                            <fieldset>
+                                <legend class="form-label">@question</legend>
+                                <div class="yn-group">
+                                    <label class="yn-label yn-yes">
+                                        <input type="radio" name="@propName" value="true" /> Sí
+                                    </label>
+                                    <label class="yn-label">
+                                        <input type="radio" name="@propName" value="false" /> No
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Firma y garantía -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-pen-fill" aria-hidden="true"></i>
+                    Garantía y Firma
+                </h2>
+
+                <div class="info-box">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <strong>GARANTÍA:</strong> La información contenida en este cuestionario (5 páginas) es verdadera
+                    y exacta según el leal saber y entender del suscriptor. Este cuestionario, junto con la solicitud,
+                    será la base de cualquier póliza de seguro que pueda emitirse.
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="ApplicantSignature" class="form-label">
+                            Firma del Solicitante <span class="required-star" aria-hidden="true">*</span>
+                        </label>
+                        <input asp-for="ApplicantSignature" class="form-control"
+                               placeholder="Escriba su nombre completo como firma electrónica"
+                               autocomplete="name" aria-required="true" />
+                        <div class="form-text">
+                            * Debe ser propietario, oficial ejecutivo o socio de la empresa
+                        </div>
+                        <span asp-validation-for="ApplicantSignature" class="invalid-feedback d-block"></span>
+                    </div>
+
+                    <div class="col-sm-8">
+                        <label asp-for="ApplicantNameAndTitle" class="form-label">
+                            Nombre y Título <span class="required-star" aria-hidden="true">*</span>
+                        </label>
+                        <input asp-for="ApplicantNameAndTitle" class="form-control"
+                               placeholder="Ej. Juan Pérez, Presidente" aria-required="true" />
+                        <span asp-validation-for="ApplicantNameAndTitle" class="invalid-feedback d-block"></span>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label asp-for="SignatureDate" class="form-label">
+                            Fecha <span class="required-star" aria-hidden="true">*</span>
+                        </label>
+                        <input asp-for="SignatureDate" type="date" class="form-control" aria-required="true" />
+                        <span asp-validation-for="SignatureDate" class="invalid-feedback d-block"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <a asp-action="GoBack" asp-route-step="8" class="btn-prev">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Anterior
+                </a>
+                <button type="submit" class="btn-next">
+                    Revisar Cotización <i class="bi bi-eye-fill" aria-hidden="true"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

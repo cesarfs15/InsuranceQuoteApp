@@ -1,0 +1,117 @@
+@model InsuranceQuoteApp.Models.InsuranceQuote
+@{
+    ViewData["Title"] = "Revisión de Cotización";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string YN(bool val) => val ? "Sí" : "No";
+    string Money(decimal? val) => val.HasValue ? val.Value.ToString("C0") : "N/A";
+    string Pct(decimal val) => val.ToString("0.##") + "%";
+}
+
+<section class="quote-hero" aria-labelledby="review-title">
+    <div class="container">
+        <h1 id="review-title">
+            <i class="bi bi-clipboard2-check" aria-hidden="true"></i>
+            Revise su Cotización
+        </h1>
+        <p>Verifique que toda la información sea correcta antes de enviar.</p>
+    </div>
+</section>
+
+<div class="quote-body">
+    <div class="container" style="max-width: 900px;">
+
+        <!-- Paso 1 -->
+        <div class="review-section" aria-label="Información del Solicitante">
+            <h3><i class="bi bi-person-fill" aria-hidden="true"></i> Información del Solicitante</h3>
+            <div class="review-row"><span class="review-label">Nombre</span><span class="review-value">@Model.ApplicantName</span></div>
+            <div class="review-row"><span class="review-label">Años en el negocio</span><span class="review-value">@Model.YearsInBusiness</span></div>
+            <div class="review-row"><span class="review-label">Operaciones</span><span class="review-value">@Model.OperationsDescription</span></div>
+            <div class="review-row"><span class="review-label">Otras operaciones</span><span class="review-value"><span class="@(Model.HasOtherOperations ? "badge-yes" : "badge-no")">@YN(Model.HasOtherOperations)</span></span></div>
+            <div class="review-row"><span class="review-label">Licencia</span><span class="review-value">@Model.ContractorLicenseNumber</span></div>
+            <div class="review-row"><span class="review-label">Estados</span><span class="review-value">@Model.StatesOfOperation</span></div>
+            <div class="review-row"><span class="review-label">Opera otro negocio</span><span class="review-value"><span class="@(Model.OwnsOtherBusiness ? "badge-yes" : "badge-no")">@YN(Model.OwnsOtherBusiness)</span></span></div>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="review-section" aria-label="Operaciones y Finanzas">
+            <h3><i class="bi bi-cash-stack" aria-hidden="true"></i> Operaciones y Finanzas</h3>
+            <div class="review-row"><span class="review-label">% Contratista General</span><span class="review-value">@Pct(Model.PctGeneralContractor)</span></div>
+            <div class="review-row"><span class="review-label">% Subcontratista</span><span class="review-value">@Pct(Model.PctSubcontractor)</span></div>
+            <div class="review-row"><span class="review-label">% Gerente Constr.</span><span class="review-value">@Pct(Model.PctConstructionManager)</span></div>
+            <div class="review-row"><span class="review-label">Usa subcontratistas</span><span class="review-value"><span class="@(Model.UsesSubcontractors ? "badge-yes" : "badge-no")">@YN(Model.UsesSubcontractors)</span></span></div>
+            <div class="review-row"><span class="review-label">Nómina estimada</span><span class="review-value">@Money(Model.EstimatedPayroll)</span></div>
+            <div class="review-row"><span class="review-label">Ingresos brutos estimados</span><span class="review-value">@Money(Model.EstimatedGrossReceipts)</span></div>
+            <div class="review-row"><span class="review-label">Empleados (TC / TP / Dueños)</span><span class="review-value">@Model.FullTimeEmployees / @Model.PartTimeEmployees / @Model.Owners</span></div>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="review-section" aria-label="Distribución del Trabajo">
+            <h3><i class="bi bi-pie-chart" aria-hidden="true"></i> Distribución del Trabajo</h3>
+            <div class="review-row"><span class="review-label">% Residencial</span><span class="review-value">@Pct(Model.PctResidential)</span></div>
+            <div class="review-row"><span class="review-label">% Comercial</span><span class="review-value">@Pct(Model.PctCommercial)</span></div>
+            <div class="review-row"><span class="review-label">% Otro</span><span class="review-value">@Pct(Model.PctOtherWork) @(string.IsNullOrEmpty(Model.OtherWorkType) ? "" : $"({Model.OtherWorkType})")</span></div>
+        </div>
+
+        <!-- Paso 4 -->
+        <div class="review-section" aria-label="Proyectos">
+            <h3><i class="bi bi-trophy" aria-hidden="true"></i> Proyectos</h3>
+            @if (!string.IsNullOrEmpty(Model.LargestProject1)) {
+                <div class="review-row"><span class="review-label">Proyecto 1</span><span class="review-value">@Model.LargestProject1</span></div>
+            }
+            @if (!string.IsNullOrEmpty(Model.LargestProject2)) {
+                <div class="review-row"><span class="review-label">Proyecto 2</span><span class="review-value">@Model.LargestProject2</span></div>
+            }
+            @if (!string.IsNullOrEmpty(Model.LargestProject3)) {
+                <div class="review-row"><span class="review-label">Proyecto 3</span><span class="review-value">@Model.LargestProject3</span></div>
+            }
+            @if (!string.IsNullOrEmpty(Model.LargestProject4)) {
+                <div class="review-row"><span class="review-label">Proyecto 4</span><span class="review-value">@Model.LargestProject4</span></div>
+            }
+            <div class="review-row"><span class="review-label">Casas nuevas próximo año</span><span class="review-value">@(Model.NewHomesNextYear?.ToString() ?? "N/A")</span></div>
+        </div>
+
+        <!-- Pasos 5-7 resumido -->
+        <div class="review-section" aria-label="Operaciones y Riesgos">
+            <h3><i class="bi bi-shield-exclamation" aria-hidden="true"></i> Operaciones y Riesgos</h3>
+            <div class="review-row"><span class="review-label">Usa andamios</span><span class="review-value"><span class="@(Model.UsesScaffolding ? "badge-yes" : "badge-no")">@YN(Model.UsesScaffolding)</span></span></div>
+            <div class="review-row"><span class="review-label">Realiza EIFS</span><span class="review-value"><span class="@(Model.PerformsEIFS ? "badge-yes" : "badge-no")">@YN(Model.PerformsEIFS)</span></span></div>
+            <div class="review-row"><span class="review-label">Trabajo en aeropuertos</span><span class="review-value"><span class="@(Model.WorksAtAirports ? "badge-yes" : "badge-no")">@YN(Model.WorksAtAirports)</span></span></div>
+            <div class="review-row"><span class="review-label">Materiales peligrosos</span><span class="review-value"><span class="@(Model.InvolvedInHazardousMaterials ? "badge-yes" : "badge-no")">@YN(Model.InvolvedInHazardousMaterials)</span></span></div>
+            <div class="review-row"><span class="review-label">Contratista techado</span><span class="review-value"><span class="@(Model.IsRoofingContractor ? "badge-yes" : "badge-no")">@YN(Model.IsRoofingContractor)</span></span></div>
+            <div class="review-row"><span class="review-label">Remediación de moho</span><span class="review-value"><span class="@(Model.PerformsMoldRemediation ? "badge-yes" : "badge-no")">@YN(Model.PerformsMoldRemediation)</span></span></div>
+            <div class="review-row"><span class="review-label">Programa de seguridad</span><span class="review-value"><span class="@(Model.HasFormalSafetyProgram ? "badge-yes" : "badge-no")">@YN(Model.HasFormalSafetyProgram)</span></span></div>
+            <div class="review-row"><span class="review-label">Trabaja en condominios</span><span class="review-value"><span class="@(Model.WorksOnCondos ? "badge-yes" : "badge-no")">@YN(Model.WorksOnCondos)</span></span></div>
+            <div class="review-row"><span class="review-label">Proyectos WRAP/OCIP</span><span class="review-value"><span class="@(Model.HasWrapOcipProjects ? "badge-yes" : "badge-no")">@YN(Model.HasWrapOcipProjects)</span></span></div>
+        </div>
+
+        <!-- Paso 8 -->
+        <div class="review-section" aria-label="Reclamaciones">
+            <h3><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Reclamaciones e Historial</h3>
+            <div class="review-row"><span class="review-label">Pérdidas/reclamaciones (5 años)</span><span class="review-value"><span class="@(Model.HasLossesOrClaims ? "badge-yes" : "badge-no")">@YN(Model.HasLossesOrClaims)</span></span></div>
+            <div class="review-row"><span class="review-label">Reclamaciones pendientes</span><span class="review-value"><span class="@(Model.HasPendingClaims ? "badge-yes" : "badge-no")">@YN(Model.HasPendingClaims)</span></span></div>
+            <div class="review-row"><span class="review-label">Acusado de constr. defectuosa</span><span class="review-value"><span class="@(Model.AccusedOfFaultyConstruction ? "badge-yes" : "badge-no")">@YN(Model.AccusedOfFaultyConstruction)</span></span></div>
+            <div class="review-row"><span class="review-label">Gravámenes mecánicos</span><span class="review-value"><span class="@(Model.FiledMechanicLiens ? "badge-yes" : "badge-no")">@YN(Model.FiledMechanicLiens)</span></span></div>
+        </div>
+
+        <!-- Firma -->
+        <div class="review-section" aria-label="Firma">
+            <h3><i class="bi bi-pen" aria-hidden="true"></i> Firma</h3>
+            <div class="review-row"><span class="review-label">Firmado por</span><span class="review-value">@Model.ApplicantNameAndTitle</span></div>
+            <div class="review-row"><span class="review-label">Firma electrónica</span><span class="review-value">@Model.ApplicantSignature</span></div>
+            <div class="review-row"><span class="review-label">Fecha</span><span class="review-value">@Model.SignatureDate.ToString("MMMM dd, yyyy")</span></div>
+        </div>
+
+        <!-- Acciones finales -->
+        <div class="nav-actions">
+            <a asp-action="GoBack" asp-route-step="9" class="btn-prev">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Editar
+            </a>
+            <form asp-action="Submit" method="post" id="final-submit-form">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-next btn-submit">
+                    <i class="bi bi-send-fill" aria-hidden="true"></i> Enviar Cotización
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

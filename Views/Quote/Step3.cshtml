@@ -1,0 +1,172 @@
+@model InsuranceQuoteApp.Models.Step3Model
+@{
+    ViewData["Title"] = "Paso 3 - Distribución del Trabajo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@await Html.PartialAsync("_StepProgress", 3)
+
+<div class="quote-body">
+    <div class="container" style="max-width: 960px;">
+        <form asp-action="Step3" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <!-- Residencial vs Comercial -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-house-fill" aria-hidden="true"></i>
+                    Porcentaje de Trabajo por Tipo
+                    <span class="ms-auto badge bg-primary-subtle text-primary fs-7">Debe sumar 100%</span>
+                </h2>
+
+                <div class="row g-4">
+                    <!-- Residencial -->
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 border" style="background:#f8faff;">
+                            <h3 class="fs-6 fw-bold mb-3" style="color:#1a56db;">
+                                <i class="bi bi-house" aria-hidden="true"></i> Residencial
+                            </h3>
+                            <div class="row g-2">
+                                <div class="col-12">
+                                    <label asp-for="PctResidential" class="form-label">% Total Residencial</label>
+                                    <input asp-for="PctResidential" type="number" min="0" max="100" step="0.1"
+                                           class="form-control" />
+                                    <div class="form-text">*Trabajo en apartamentos se considera comercial</div>
+                                </div>
+                                <div class="col-6">
+                                    <label asp-for="PctResidentialNewConstruction" class="form-label">
+                                        % Nueva Construcción
+                                    </label>
+                                    <input asp-for="PctResidentialNewConstruction" type="number" min="0" max="100"
+                                           step="0.1" class="form-control" />
+                                </div>
+                                <div class="col-6">
+                                    <label asp-for="PctResidentialRemodeling" class="form-label">
+                                        % Remodelación/Reparación
+                                    </label>
+                                    <input asp-for="PctResidentialRemodeling" type="number" min="0" max="100"
+                                           step="0.1" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comercial -->
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 border" style="background:#f0fdf4;">
+                            <h3 class="fs-6 fw-bold mb-3" style="color:#0ea271;">
+                                <i class="bi bi-building" aria-hidden="true"></i> Comercial
+                            </h3>
+                            <div class="row g-2">
+                                <div class="col-12">
+                                    <label asp-for="PctCommercial" class="form-label">% Total Comercial</label>
+                                    <input asp-for="PctCommercial" type="number" min="0" max="100" step="0.1"
+                                           class="form-control" />
+                                </div>
+                                <div class="col-6">
+                                    <label asp-for="PctCommercialNewConstruction" class="form-label">
+                                        % Nueva Construcción
+                                    </label>
+                                    <input asp-for="PctCommercialNewConstruction" type="number" min="0" max="100"
+                                           step="0.1" class="form-control" />
+                                </div>
+                                <div class="col-6">
+                                    <label asp-for="PctCommercialRemodeling" class="form-label">
+                                        % Remodelación/Reparación
+                                    </label>
+                                    <input asp-for="PctCommercialRemodeling" type="number" min="0" max="100"
+                                           step="0.1" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Otro -->
+                    <div class="col-md-6">
+                        <label asp-for="OtherWorkType" class="form-label">Otro tipo de trabajo (especifique)</label>
+                        <input asp-for="OtherWorkType" class="form-control" placeholder="Ej. Infraestructura" />
+                    </div>
+                    <div class="col-md-3">
+                        <label asp-for="PctOtherWork" class="form-label">% Otro</label>
+                        <input asp-for="PctOtherWork" type="number" min="0" max="100" step="0.1"
+                               class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de tipos de trabajo -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-table" aria-hidden="true"></i>
+                    Desglose de Tipos de Trabajo (% Directo y % Subcontratado)
+                </h2>
+                <p class="text-muted small mb-3">
+                    La suma de todos los % Directo debe ser 100% y la suma de todos los % Subcontratado debe ser 100%.
+                    Deje en blanco si no aplica.
+                </p>
+
+                <div class="table-responsive">
+                    <table class="table work-table" id="work-types-table" aria-label="Tabla de tipos de trabajo">
+                        <thead>
+                            <tr>
+                                <th scope="col">Tipo de Trabajo</th>
+                                <th scope="col" class="text-center">% Directo</th>
+                                <th scope="col" class="text-center">% Subcontratado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.WorkTypes.Length; i++)
+                            {
+                                <tr>
+                                    <td>
+                                        <input type="hidden" name="WorkTypes[@i].WorkType"
+                                               value="@Model.WorkTypes[i].WorkType" />
+                                        @Model.WorkTypes[i].WorkType
+                                    </td>
+                                    <td class="text-center">
+                                        <input type="number" name="WorkTypes[@i].PctDirect"
+                                               value="@Model.WorkTypes[i].PctDirect"
+                                               min="0" max="100" step="0.1"
+                                               class="pct-direct"
+                                               aria-label="@Model.WorkTypes[i].WorkType % Directo" />
+                                    </td>
+                                    <td class="text-center">
+                                        <input type="number" name="WorkTypes[@i].PctSubbed"
+                                               value="@Model.WorkTypes[i].PctSubbed"
+                                               min="0" max="100" step="0.1"
+                                               class="pct-subbed"
+                                               aria-label="@Model.WorkTypes[i].WorkType % Subcontratado" />
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-light fw-bold">
+                                <td>Total</td>
+                                <td class="text-center">
+                                    <span class="pct-total">
+                                        <span id="total-direct">0%</span>
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="pct-total">
+                                        <span id="total-subbed">0%</span>
+                                    </span>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <a asp-action="GoBack" asp-route-step="3" class="btn-prev">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Anterior
+                </a>
+                <button type="submit" class="btn-next">
+                    Continuar <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

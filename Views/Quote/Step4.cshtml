@@ -1,0 +1,151 @@
+@model InsuranceQuoteApp.Models.Step4Model
+@{
+    ViewData["Title"] = "Paso 4 - Proyectos e Historial";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@await Html.PartialAsync("_StepProgress", 4)
+
+<div class="quote-body">
+    <div class="container" style="max-width: 820px;">
+        <form asp-action="Step4" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <!-- 4 proyectos más grandes -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-trophy-fill" aria-hidden="true"></i>
+                    Sus 4 Proyectos más Grandes (últimos 5 años)
+                </h2>
+                <p class="text-muted small mb-3">Incluya descripción y valor estimado de cada proyecto.</p>
+
+                <div class="row g-3">
+                    @for (int i = 1; i <= 4; i++)
+                    {
+                        <div class="col-12">
+                            <label class="form-label">Proyecto @i</label>
+                            @if (i == 1)
+                            {
+                                <input asp-for="LargestProject1" class="form-control"
+                                       placeholder="Descripción del proyecto y valor ($)" />
+                            }
+                            else if (i == 2)
+                            {
+                                <input asp-for="LargestProject2" class="form-control"
+                                       placeholder="Descripción del proyecto y valor ($)" />
+                            }
+                            else if (i == 3)
+                            {
+                                <input asp-for="LargestProject3" class="form-control"
+                                       placeholder="Descripción del proyecto y valor ($)" />
+                            }
+                            else
+                            {
+                                <input asp-for="LargestProject4" class="form-control"
+                                       placeholder="Descripción del proyecto y valor ($)" />
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Proyectos actuales/planificados -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-calendar-check-fill" aria-hidden="true"></i>
+                    Proyectos Actuales o Planificados
+                </h2>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="CurrentPlannedProjects" class="form-label">
+                            Liste proyectos actuales o planificados para el próximo año (incluya valores)
+                        </label>
+                        <textarea asp-for="CurrentPlannedProjects" class="form-control" rows="4"
+                                  placeholder="Proyecto A – $500,000&#10;Proyecto B – $1,200,000"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Casas nuevas -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-house-add-fill" aria-hidden="true"></i>
+                    Construcción de Viviendas Nuevas
+                </h2>
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label asp-for="NewHomesNextYear" class="form-label">
+                            ¿Cuántas casas nuevas construirá desde cero el próximo año?
+                        </label>
+                        <input asp-for="NewHomesNextYear" type="number" min="0" class="form-control" />
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Ha construido alguna vez una casa desde cero?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="HasBuiltHomeFromGround" type="radio" value="true"
+                                           data-toggle-target="home-history" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="HasBuiltHomeFromGround" type="radio" value="false"
+                                           data-toggle-target="home-history" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12 conditional-field" id="home-history">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label asp-for="HomeBuiltHowLongAgo" class="form-label">¿Hace cuánto tiempo?</label>
+                                <input asp-for="HomeBuiltHowLongAgo" class="form-control"
+                                       placeholder="Ej. 2 años" />
+                            </div>
+                            <div class="col-sm-6">
+                                <label asp-for="HomeBuiltHowMany" class="form-label">¿Cuántas?</label>
+                                <input asp-for="HomeBuiltHowMany" type="number" min="0" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Endosos y renuncias -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-file-earmark-check-fill" aria-hidden="true"></i>
+                    Endosos y Renuncias
+                </h2>
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label asp-for="AdditionalInsuredEndorsements" class="form-label">
+                            # Endosos de Asegurado Adicional esperados el próximo año
+                        </label>
+                        <input asp-for="AdditionalInsuredEndorsements" type="number" min="0"
+                               class="form-control" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="WaiversOfSubrogation" class="form-label">
+                            # Renuncias de Subrogación esperadas el próximo año
+                        </label>
+                        <input asp-for="WaiversOfSubrogation" type="number" min="0" class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <a asp-action="GoBack" asp-route-step="4" class="btn-prev">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Anterior
+                </a>
+                <button type="submit" class="btn-next">
+                    Continuar <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

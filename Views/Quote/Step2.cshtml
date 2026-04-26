@@ -1,0 +1,202 @@
+@model InsuranceQuoteApp.Models.Step2Model
+@{
+    ViewData["Title"] = "Paso 2 - Operaciones y Finanzas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@await Html.PartialAsync("_StepProgress", 2)
+
+<div class="quote-body">
+    <div class="container" style="max-width: 820px;">
+        <form asp-action="Step2" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <!-- Porcentaje de operaciones -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-pie-chart-fill" aria-hidden="true"></i>
+                    Porcentaje de Operaciones Actuales
+                </h2>
+                <p class="text-muted small mb-3">Los porcentajes deben sumar 100%</p>
+
+                <div class="row g-3" data-pct-group>
+                    <div class="col-sm-4">
+                        <label asp-for="PctGeneralContractor" class="form-label">% Contratista General</label>
+                        <input asp-for="PctGeneralContractor" type="number" min="0" max="100" step="0.1"
+                               class="form-control" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="PctSubcontractor" class="form-label">% Subcontratista</label>
+                        <input asp-for="PctSubcontractor" type="number" min="0" max="100" step="0.1"
+                               class="form-control" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="PctConstructionManager" class="form-label">% Gerente de Constr.</label>
+                        <input asp-for="PctConstructionManager" type="number" min="0" max="100" step="0.1"
+                               class="form-control" />
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="text-muted small">Total:</span>
+                            <span class="pct-total">
+                                <span data-pct-total>0%</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subcontratistas -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-people-fill" aria-hidden="true"></i>
+                    Uso de Subcontratistas
+                </h2>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Utiliza Subcontratistas?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="UsesSubcontractors" type="radio" value="true"
+                                           data-toggle-target="sub-details" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="UsesSubcontractors" type="radio" value="false"
+                                           data-toggle-target="sub-details" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12 conditional-field" id="sub-details">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label asp-for="SubcontractedWorkPct" class="form-label">% de trabajo subcontratado</label>
+                                <input asp-for="SubcontractedWorkPct" type="number" min="0" max="100" step="0.1"
+                                       class="form-control" />
+                            </div>
+                            <div class="col-sm-6">
+                                <label asp-for="AnnualSubcontractingCost" class="form-label">
+                                    Costo anual de subcontratación ($)
+                                </label>
+                                <input asp-for="AnnualSubcontractingCost" type="number" min="0" step="0.01"
+                                       class="form-control" data-currency placeholder="0.00" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Recolecta certificados de todos los subcontratistas?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="CollectsCertificates" type="radio" value="true"
+                                           data-toggle-target="cert-limit" data-show-when="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="CollectsCertificates" type="radio" value="false"
+                                           data-toggle-target="cert-limit" data-show-when="true" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-sm-6 conditional-field" id="cert-limit">
+                        <label asp-for="SubcontractorRequiredLimit" class="form-label">
+                            Límite requerido de subcontratistas ($)
+                        </label>
+                        <input asp-for="SubcontractorRequiredLimit" type="number" min="0" step="0.01"
+                               class="form-control" data-currency placeholder="0.00" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estimados financieros -->
+            <div class="quote-card">
+                <h2 class="card-section-title">
+                    <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                    Estimados para los Próximos 12 Meses
+                </h2>
+                <div class="info-box">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    No incluya proyectos WRAP/OCIP (ver Paso 7).
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-sm-4">
+                        <label asp-for="EstimatedPayroll" class="form-label">Nómina ($)</label>
+                        <input asp-for="EstimatedPayroll" type="number" min="0" step="0.01"
+                               class="form-control" data-currency placeholder="0.00" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="EstimatedSubContractCost" class="form-label">Costo de subcontratos ($)</label>
+                        <input asp-for="EstimatedSubContractCost" type="number" min="0" step="0.01"
+                               class="form-control" data-currency placeholder="0.00" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="EstimatedGrossReceipts" class="form-label">Ingresos Brutos ($)</label>
+                        <input asp-for="EstimatedGrossReceipts" type="number" min="0" step="0.01"
+                               class="form-control" data-currency placeholder="0.00" />
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label asp-for="FullTimeEmployees" class="form-label"># Empleados tiempo completo</label>
+                        <input asp-for="FullTimeEmployees" type="number" min="0" class="form-control" />
+                        <div class="form-text">No incluir personal clerical/admin</div>
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="PartTimeEmployees" class="form-label"># Empleados tiempo parcial</label>
+                        <input asp-for="PartTimeEmployees" type="number" min="0" class="form-control" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label asp-for="Owners" class="form-label"># Propietarios</label>
+                        <input asp-for="Owners" type="number" min="0" class="form-control" />
+                    </div>
+                </div>
+
+                <!-- Historial 4 años -->
+                <hr class="my-4" />
+                <h3 class="fs-6 fw-bold text-muted mb-3">Historial de 4 Años (si aplica)</h3>
+                <div class="row g-3">
+                    @for (int i = 1; i <= 4; i++)
+                    {
+                        <div class="col-sm-6 col-md-3">
+                            <label class="form-label">Año @i – Ingresos Brutos ($)</label>
+                            @if (i == 1)
+                            {
+                                <input asp-for="GrossReceiptsYear1" type="number" min="0" step="0.01"
+                                       class="form-control" data-currency placeholder="0.00" />
+                            }
+                            else if (i == 2)
+                            {
+                                <input asp-for="GrossReceiptsYear2" type="number" min="0" step="0.01"
+                                       class="form-control" data-currency placeholder="0.00" />
+                            }
+                            else if (i == 3)
+                            {
+                                <input asp-for="GrossReceiptsYear3" type="number" min="0" step="0.01"
+                                       class="form-control" data-currency placeholder="0.00" />
+                            }
+                            else
+                            {
+                                <input asp-for="GrossReceiptsYear4" type="number" min="0" step="0.01"
+                                       class="form-control" data-currency placeholder="0.00" />
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <a asp-action="GoBack" asp-route-step="2" class="btn-prev">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i> Anterior
+                </a>
+                <button type="submit" class="btn-next">
+                    Continuar <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+@model int
+@{
+    var current = Model;
+    var steps = new[]
+    {
+        "Solicitante",
+        "Finanzas",
+        "Trabajo",
+        "Proyectos",
+        "Operaciones",
+        "Especializado",
+        "Residencial",
+        "Reclamaciones"
+    };
+}
+
+<nav class="progress-wrapper" aria-label="Progreso de la cotización">
+    <div class="container">
+        <ol class="step-list" role="list">
+            @for (int i = 0; i < steps.Length; i++)
+            {
+                int stepNum = i + 1;
+                bool isActive = stepNum == current;
+                bool isCompleted = stepNum < current;
+                string stateClass = isActive ? "active" : (isCompleted ? "completed" : "");
+                string ariaLabel = isCompleted ? $"Paso {stepNum} completado: {steps[i]}"
+                                 : isActive ? $"Paso {stepNum} actual: {steps[i]}"
+                                 : $"Paso {stepNum}: {steps[i]}";
+
+                <li class="step-item @stateClass"
+                    data-completed="@isCompleted.ToString().ToLower()"
+                    role="listitem">
+                    <button type="button"
+                            class="step-btn"
+                            aria-label="@ariaLabel"
+                            aria-current="@(isActive ? "step" : null)"
+                            disabled="@(!isCompleted)">
+                        <span class="step-number" aria-hidden="true">
+                            @if (isCompleted)
+                            {
+                                <i class="bi bi-check-lg"></i>
+                            }
+                            else
+                            {
+                                @stepNum
+                            }
+                        </span>
+                        <span class="step-label">@steps[i]</span>
+                    </button>
+                </li>
+
+                @if (i < steps.Length - 1)
+                {
+                    <li class="step-connector" aria-hidden="true"></li>
+                }
+            }
+        </ol>
+    </div>
+</nav>
