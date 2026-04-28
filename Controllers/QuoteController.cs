@@ -47,6 +47,15 @@ namespace InsuranceQuoteApp.Controllers
         public IActionResult Step2(Step2Model model)
         {
             if (!ModelState.IsValid) return View(model);
+
+            decimal total = model.PctConstructionManager + model.PctSubcontractor + model.PctGeneralContractor;
+
+            if (total != 100)
+            {
+                ModelState.AddModelError(string.Empty, "La suma de los porcentajes debe ser igual a 100%.");
+                return View(model);
+            }
+
             SaveSessionModel("Step2", model);
             return RedirectToAction(nameof(Step3));
         }
@@ -389,6 +398,7 @@ namespace InsuranceQuoteApp.Controllers
                 FiledMechanicLiens = s8.FiledMechanicLiens,
                 ApplicantSignature = s8.ApplicantSignature,
                 ApplicantNameAndTitle = s8.ApplicantNameAndTitle,
+                ApplicantEmail = s8.ApplicantEmail,
                 SignatureDate = s8.SignatureDate
             };
         }

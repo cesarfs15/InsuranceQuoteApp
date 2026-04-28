@@ -24,16 +24,19 @@
                         <label asp-for="PctGeneralContractor" class="form-label">% Contratista General</label>
                         <input asp-for="PctGeneralContractor" type="number" min="0" max="100" step="0.1"
                                class="form-control" />
+                        <span asp-validation-for="PctGeneralContractor" class="text-danger small d-block"></span>
                     </div>
                     <div class="col-sm-4">
                         <label asp-for="PctSubcontractor" class="form-label">% Subcontratista</label>
                         <input asp-for="PctSubcontractor" type="number" min="0" max="100" step="0.1"
                                class="form-control" />
+                        <span asp-validation-for="PctSubcontractor" class="text-danger small d-block"></span>
                     </div>
                     <div class="col-sm-4">
                         <label asp-for="PctConstructionManager" class="form-label">% Gerente de Constr.</label>
                         <input asp-for="PctConstructionManager" type="number" min="0" max="100" step="0.1"
                                class="form-control" />
+                        <span asp-validation-for="PctConstructionManager" class="text-danger small d-block"></span>
                     </div>
                     <div class="col-12">
                         <div class="d-flex align-items-center gap-2">
@@ -42,6 +45,7 @@
                                 <span data-pct-total>0%</span>
                             </span>
                         </div>
+                        <p id="pct-sum-msg" class="text-danger small mt-1 mb-0" style="display:none"></p>
                     </div>
                 </div>
             </div>
@@ -64,7 +68,7 @@
                                 </label>
                                 <label class="yn-label">
                                     <input asp-for="UsesSubcontractors" type="radio" value="false"
-                                           data-toggle-target="sub-details" data-show-when="true" /> No
+                                           data-toggle-target="sub-details" data-show-when="false" /> No
                                 </label>
                             </div>
                         </fieldset>
@@ -97,7 +101,7 @@
                                 </label>
                                 <label class="yn-label">
                                     <input asp-for="CollectsCertificates" type="radio" value="false"
-                                           data-toggle-target="cert-limit" data-show-when="true" /> No
+                                           data-toggle-target="cert-limit" data-show-when="false" /> No
                                 </label>
                             </div>
                         </fieldset>
@@ -200,3 +204,23 @@
         </form>
     </div>
 </div>
+
+@section Scripts {
+<script>
+    document.querySelector('form').addEventListener('submit', function (e) {
+        var g = parseFloat(document.getElementById('PctGeneralContractor').value) || 0;
+        var s = parseFloat(document.getElementById('PctSubcontractor').value) || 0;
+        var c = parseFloat(document.getElementById('PctConstructionManager').value) || 0;
+        var msgEl = document.getElementById('pct-sum-msg');
+        if (Math.abs(g + s + c - 100) > 0.05) {
+            e.preventDefault();
+            msgEl.textContent = 'La suma de los tres porcentajes debe ser exactamente 100%.';
+            msgEl.style.display = 'block';
+            msgEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            msgEl.textContent = '';
+            msgEl.style.display = 'none';
+        }
+    });
+</script>
+}
