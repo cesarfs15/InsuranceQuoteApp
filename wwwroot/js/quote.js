@@ -5,6 +5,11 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  // ── Valores por defecto 0 en campos numéricos vacíos ──────────
+  document.querySelectorAll('input[type="number"]').forEach(el => {
+    if (el.value === '') el.value = '0';
+  });
+
   // ── Campos condicionales (mostrar/ocultar) ─────────────────────
   document.querySelectorAll('[data-toggle-target]').forEach(trigger => {
     const targetId  = trigger.dataset.toggleTarget;

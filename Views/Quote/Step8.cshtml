@@ -42,34 +42,89 @@
                     </div>
 
                     <!-- Preguntas de reclamaciones -->
-                    @{
-                        var claims = new[]
-                        {
-                            ("HasLossesOrClaims",           "¿Ha habido pérdidas, reclamaciones o demandas en su contra en los últimos 5 años?"),
-                            ("HasPendingClaims",             "¿Hay reclamaciones o acciones legales pendientes contra alguna de las entidades?"),
-                            ("HasPreExistingConditions",     "¿Alguna entidad tiene conocimiento de actos/omisiones que puedan dar lugar a reclamaciones futuras?"),
-                            ("AccusedOfFaultyConstruction",  "¿Ha sido acusado de construcción defectuosa en los últimos 5 años?"),
-                            ("AccusedOfBreachOfContract",    "¿Ha sido acusado de incumplimiento de contrato en los últimos 5 años?"),
-                            ("FiledMechanicLiens",           "¿Ha presentado algún Gravamen Mecánico (Mechanic Lien) en los últimos 5 años?"),
-                        };
-                    }
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Ha habido pérdidas, reclamaciones o demandas en su contra en los últimos 5 años?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="HasLossesOrClaims" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="HasLossesOrClaims" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
 
-                    @foreach (var (propName, question) in claims)
-                    {
-                        <div class="col-12">
-                            <fieldset>
-                                <legend class="form-label">@question</legend>
-                                <div class="yn-group">
-                                    <label class="yn-label yn-yes">
-                                        <input type="radio" name="@propName" value="true" /> Sí
-                                    </label>
-                                    <label class="yn-label">
-                                        <input type="radio" name="@propName" value="false" /> No
-                                    </label>
-                                </div>
-                            </fieldset>
-                        </div>
-                    }
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Hay reclamaciones o acciones legales pendientes contra alguna de las entidades?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="HasPendingClaims" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="HasPendingClaims" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Alguna entidad tiene conocimiento de actos/omisiones que puedan dar lugar a reclamaciones futuras?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="HasPreExistingConditions" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="HasPreExistingConditions" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Ha sido acusado de construcción defectuosa en los últimos 5 años?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="AccusedOfFaultyConstruction" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="AccusedOfFaultyConstruction" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Ha sido acusado de incumplimiento de contrato en los últimos 5 años?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="AccusedOfBreachOfContract" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="AccusedOfBreachOfContract" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-12">
+                        <fieldset>
+                            <legend class="form-label">¿Ha presentado algún Gravamen Mecánico (Mechanic Lien) en los últimos 5 años?</legend>
+                            <div class="yn-group">
+                                <label class="yn-label yn-yes">
+                                    <input asp-for="FiledMechanicLiens" type="radio" value="true" /> Sí
+                                </label>
+                                <label class="yn-label">
+                                    <input asp-for="FiledMechanicLiens" type="radio" value="false" /> No
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
                 </div>
             </div>
 
@@ -116,6 +171,17 @@
                         </label>
                         <input asp-for="SignatureDate" type="date" class="form-control" aria-required="true" />
                         <span asp-validation-for="SignatureDate" class="invalid-feedback d-block"></span>
+                    </div>
+
+                    <div class="col-sm-8">
+                        <label asp-for="ApplicantEmail" class="form-label">
+                            Correo Electrónico <span class="required-star" aria-hidden="true">*</span>
+                        </label>
+                        <input asp-for="ApplicantEmail" type="email" class="form-control"
+                               placeholder="Ej. juan.perez@empresa.com"
+                               autocomplete="email" aria-required="true" />
+                        <div class="form-text">Le enviaremos una copia de su cotización a este correo.</div>
+                        <span asp-validation-for="ApplicantEmail" class="invalid-feedback d-block"></span>
                     </div>
                 </div>
             </div>

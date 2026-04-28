@@ -19,6 +19,7 @@ namespace InsuranceQuoteApp.Data
                 entity.Property(e => e.StatesOfOperation).HasMaxLength(500).IsRequired();
                 entity.Property(e => e.OperationsDescription).HasMaxLength(2000);
                 entity.Property(e => e.Status).HasMaxLength(50).HasDefaultValue("Draft");
+                entity.Property(e => e.ApplicantEmail).HasMaxLength(300).IsRequired();
                 entity.Property(e => e.EstimatedPayroll).HasColumnType("decimal(18,2)");
                 entity.Property(e => e.EstimatedSubContractCost).HasColumnType("decimal(18,2)");
                 entity.Property(e => e.EstimatedGrossReceipts).HasColumnType("decimal(18,2)");

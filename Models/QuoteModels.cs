@@ -53,17 +53,29 @@ namespace InsuranceQuoteApp.Models
     // ── Paso 2: Operaciones y Finanzas ───────────────────────────────────
     public class Step2Model
     {
-        [Range(0, 100)]
+        [Range(0, 100, ErrorMessage = "El valor debe estar entre 0 y 100")]
         [Display(Name = "% Contratista General")]
         public decimal PctGeneralContractor { get; set; }
 
-        [Range(0, 100)]
+        [Range(0, 100, ErrorMessage = "El valor debe estar entre 0 y 100")]
         [Display(Name = "% Subcontratista")]
         public decimal PctSubcontractor { get; set; }
 
-        [Range(0, 100)]
+        [Range(0, 100, ErrorMessage = "El valor debe estar entre 0 y 100")]
         [Display(Name = "% Gerente de Construcción")]
         public decimal PctConstructionManager { get; set; }
+
+        // Validación personalizada para unir los 3 porcentajes de Contractor
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if (PctGeneralContractor + PctSubcontractor + PctConstructionManager != 100)
+            {
+                yield return new ValidationResult(
+                    "La suma de los tres campos debe ser exactamente 100.",
+                    new[] { nameof(PctGeneralContractor), nameof(PctSubcontractor), nameof(PctConstructionManager) } // Campos asociados al error
+                );
+            }
+        }
 
         [Display(Name = "¿Utiliza Subcontratistas?")]
         public bool UsesSubcontractors { get; set; }
@@ -511,13 +523,18 @@ namespace InsuranceQuoteApp.Models
         [Display(Name = "¿Ha presentado algún Gravamen Mecánico en los últimos 5 años?")]
         public bool FiledMechanicLiens { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Firma del solicitante es requerida")]
         [Display(Name = "Firma del solicitante")]
         public string ApplicantSignature { get; set; } = "";
 
         [Required]
         [Display(Name = "Nombre y Título")]
         public string ApplicantNameAndTitle { get; set; } = "";
+
+        [Required(ErrorMessage = "El correo electrónico es requerido")]
+        [EmailAddress(ErrorMessage = "Ingrese un correo electrónico válido")]
+        [Display(Name = "Correo Electrónico")]
+        public string ApplicantEmail { get; set; } = "";
 
         [Required]
         [Display(Name = "Fecha")]
@@ -683,6 +700,7 @@ namespace InsuranceQuoteApp.Models
         public bool FiledMechanicLiens { get; set; }
         public string ApplicantSignature { get; set; } = "";
         public string ApplicantNameAndTitle { get; set; } = "";
+        public string ApplicantEmail { get; set; } = "";
         public DateTime SignatureDate { get; set; }
     }
 }
